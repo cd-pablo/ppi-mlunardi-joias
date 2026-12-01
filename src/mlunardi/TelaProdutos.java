@@ -259,28 +259,47 @@ class TelaProdutos {
     private void mostrarBuscar(Stage palco, Scene cenaVoltar) {
 
         Label titulo = new Label("Buscar produto");
-        TextField campoNome = campo("Nome do produto");
+        TextField campoBusca = campo("Nome ou código do produto");
         Button botaoBuscar = new Button("Buscar");
         Button botaoVoltar = new Button("Voltar");
 
-        botaoBuscar.setOnAction(evento -> mostrarResultadoBusca(palco, cenaVoltar, campoNome.getText().trim()));
+        botaoBuscar.setOnAction(evento -> mostrarResultadoBusca(palco, cenaVoltar, campoBusca.getText().trim()));
 
         botaoVoltar.setOnAction(e -> palco.setScene(cenaVoltar));
 
         HBox botoes = new HBox(10, botaoBuscar, botaoVoltar);
         botoes.setAlignment(Pos.CENTER);
-        VBox layout = new VBox(10, titulo, campoNome, botoes);
+        VBox layout = new VBox(10, titulo, campoBusca, botoes);
         layout.setStyle(estiloTela());
 
         palco.setScene(new Scene(layout, 400, 250, javafx.scene.paint.Color.web("#eaf4ff")));
     }
 
-    private void mostrarResultadoBusca(Stage palco, Scene cenaVoltar, String nome) {
+    private ArrayList<Produto> buscarProdutos(String consulta) {
+        ArrayList<Produto> encontrados = dao.buscarPorNome(consulta);
+
+        long codigo;
+        try {
+            codigo = Long.parseLong(consulta);
+        } catch (NumberFormatException e) {
+            return encontrados;
+        }
+
+        Produto produto = dao.buscarPorCodigo(codigo);
+        if (produto != null) {
+            encontrados.removeIf(p -> p.getCodigo() == codigo);
+            encontrados.add(0, produto);
+        }
+
+        return encontrados;
+    }
+
+    private void mostrarResultadoBusca(Stage palco, Scene cenaVoltar, String consulta) {
 
         Label titulo = new Label("Resultado da busca");
         Button botaoVoltar = new Button("Voltar");
 
-        ArrayList<Produto> encontrados = dao.buscarPorNome(nome);
+        ArrayList<Produto> encontrados = buscarProdutos(consulta);
 
         VBox layout;
 
