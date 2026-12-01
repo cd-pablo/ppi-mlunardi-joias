@@ -1,0 +1,7 @@
+/bin/
+/work/
+*.class
+*.log
+/banco/mlunardi_joias.sql
+/dist/atual/MLunardiJoiasV2/
+/dist/atual/MLunardiJoiasV2-portatil.zip
