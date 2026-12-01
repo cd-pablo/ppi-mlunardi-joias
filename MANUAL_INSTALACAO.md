@@ -1,57 +1,98 @@
-# Manual de instalação — MLunardi Jóias
+# Manual de instalação do MLunardi Jóias
 
-## Requisitos
+Você precisa de um computador com Windows 10 ou 11, do XAMPP instalado e dos arquivos deste projeto. O pacote do programa já inclui o Java.
 
-- Windows 10 ou 11.
-- XAMPP instalado.
-- Espaço para extrair o pacote do aplicativo.
-- O executável já inclui o runtime Java; não é necessário instalar Java para usar esta versão.
+## 1. Inicie o Apache e o MySQL
 
-## 1. Iniciar o banco pelo XAMPP
+![Painel do XAMPP com Apache e MySQL em verde](docs/manual/01-xampp-iniciado.jpg)
 
-1. Abra o XAMPP Control Panel.
-2. Inicie **Apache** para acessar o phpMyAdmin.
-3. Inicie **MySQL** (MariaDB).
-4. Confirme que os dois serviços estão ativos.
+Abra o **XAMPP Control Panel**. Clique em **Start** nas linhas **Apache** e **MySQL**. Quando os dois estiverem em verde e os botões mostrarem **Stop**, os serviços já estão rodando.
 
-![XAMPP Control Panel com Apache e MySQL iniciados](docs/manual/01-xampp-iniciado.png)
+## 2. Abra o phpMyAdmin
 
-*No painel, os serviços iniciados aparecem destacados em verde.*
+![Página inicial do phpMyAdmin com a guia Importar no menu superior](docs/manual/02-abrir-phpmyadmin.jpg)
 
-## 2. Criar o banco pelo phpMyAdmin
+Em um navegador, abra [localhost/phpmyadmin](http://localhost/phpmyadmin/). Na página inicial do servidor, clique na guia **Importar**, no menu superior.
 
-1. Acesse http://localhost/phpmyadmin.
-2. Abra a guia **Importar** na página inicial do servidor.
-3. Escolha o arquivo banco/instalacao.sql deste projeto.
-4. Clique em **Importar**.
+## 3. Abra o seletor de arquivos
 
-![Ilustração do caminho de importação no phpMyAdmin](docs/manual/02-importacao-banco.svg)
+![Guia Importar com o botão Escolher arquivo](docs/manual/03-guia-importar.jpg)
 
-*Ilustração do caminho na tela; os botões podem mudar um pouco conforme a versão do phpMyAdmin.*
+Na seção **Arquivo a importar**, clique em **Escolher arquivo**. Na janela que abrir, vá até a pasta `banco` do projeto.
 
-Para restaurar o banco com os dados existentes, selecione `banco/mlunardi_joias.sql`. Para criar uma base vazia, selecione `banco/instalacao.sql`. Importe apenas um desses arquivos. A instalação vazia inclui os tipos de banho P5, O3 e O7 com valor inicial de R$ 0,00; atualize esses valores em **Produtos > Atualizar valor do banho** antes de cadastrar produtos.
+## 4. Selecione o arquivo SQL
 
-Faça um backup antes de importar sobre um banco que já tenha dados. O arquivo `banco/mlunardi_joias.sql` contém dados reais da loja e está incluído neste repositório privado. Mantenha o repositório privado e não compartilhe esse arquivo publicamente.
+![Campo de arquivo do phpMyAdmin mostrando instalacao.sql selecionado](docs/manual/04-arquivo-selecionado.jpg)
 
-## 3. Abrir o aplicativo
+Escolha apenas um arquivo e clique em **Abrir**:
 
-1. Extraia dist/atual/MLunardiJoiasV2.zip para uma pasta.
-2. Abra essa pasta e execute MLunardiJoiasV2.exe.
-3. Entre com o usuário admin e senha 1234.
+- [instalacao.sql](banco/instalacao.sql) para começar com as tabelas vazias, como no print.
+- [mlunardi_joias.sql](banco/mlunardi_joias.sql) para restaurar os cadastros e as vendas do backup privado.
 
-![Ilustração das etapas para abrir e entrar no aplicativo](docs/manual/03-abrir-aplicativo.svg)
+Os dois arquivos criam a base `mlunardi_joias`. Se ela já existir e estiver pronta para uso, pule para o passo 8. Para restaurar um backup, use uma instalação sem essa base. Exporte uma cópia das informações atuais antes de qualquer substituição.
 
-*Ilustração orientativa; o visual da tela pode variar conforme a resolução do computador.*
+## 5. Importe o arquivo
 
-O aplicativo conecta ao banco mlunardi_joias em localhost:3306 usando o usuário root sem senha, que é a configuração padrão do XAMPP.
+![Formato SQL selecionado e botão Importar no fim da página](docs/manual/05-enviar-importacao.jpg)
 
-## 4. Configuração diferente do padrão
+Role até o fim da página, confira que o formato está como **SQL** e clique no botão **Importar**.
 
-Se o MySQL estiver em outra porta, ou se o usuário root tiver senha, ajuste os campos usuario, senha e url em src/mlunardi/ConexaoBanco.java e gere novamente o pacote. Não publique senhas reais no repositório.
+## 6. Confira a confirmação
 
-## Solução de problemas
+![Mensagem verde de importação finalizada com sucesso](docs/manual/06-importacao-concluida.jpg)
 
-- **Falha ao conectar:** verifique se MySQL está ativo no XAMPP, se o banco mlunardi_joias foi importado e se a porta e as credenciais correspondem ao arquivo de conexão.
-- **phpMyAdmin não abre:** inicie Apache no XAMPP e tente novamente.
-- **Valores de banho zerados:** configure P5, O3 e O7 pela tela de atualização de banho antes de cadastrar produtos.
-- **O executável não inicia:** extraia o ZIP completamente e execute o EXE dentro da pasta extraída; não execute de dentro da visualização do ZIP.
+Aguarde a mensagem verde **Importação finalizada com sucesso**. Em seguida, confira as tabelas para confirmar que a base está pronta.
+
+## 7. Confira as tabelas
+
+![Aba Estrutura do phpMyAdmin mostrando as cinco tabelas na base de demonstração](docs/manual/07-tabelas-importadas.jpg)
+
+Clique no banco **mlunardi_joias** no painel esquerdo. Se ele estiver agrupado, expanda **mlunardi** primeiro. Na aba **Estrutura**, confira as tabelas `administrador`, `banho`, `cliente`, `produto` e `venda`. O print mostra uma base temporária usada para a demonstração.
+
+## 8. Abra a opção Extrair Tudo
+
+![Menu do Explorador de Arquivos com a opção Extrair Tudo](docs/manual/08-extrair-tudo.jpg)
+
+No Explorador de Arquivos, abra `dist/atual` e clique com o botão direito no pacote [MLunardiJoiasV2.zip](dist/atual/MLunardiJoiasV2.zip). Escolha **Extrair Tudo…**.
+
+## 9. Escolha onde extrair
+
+![Janela do Windows para escolher o destino e clicar em Extrair](docs/manual/09-escolher-destino.jpg)
+
+Escolha a pasta de destino, deixe marcada a opção **Mostrar arquivos extraídos quando concluído** e clique em **Extrair**.
+
+## 10. Abra o executável
+
+![Pasta extraída com MLunardiJoiasV2.exe, app e runtime](docs/manual/10-abrir-executavel.jpg)
+
+Na pasta que abriu após a extração, dê dois cliques em **MLunardiJoiasV2.exe**. Mantenha as pastas `app` e `runtime` junto do executável.
+
+## 11. Faça o login
+
+![Tela real de acesso com campos Login e Senha e botão Entrar](docs/manual/11-fazer-login.jpg)
+
+Digite `admin` em **Login** e `1234` em **Senha**. Clique em **Entrar**.
+
+## 12. Confira o menu do programa
+
+![Menu Gestão da loja com os botões Produtos, Clientes e Vendas](docs/manual/12-menu-do-programa.jpg)
+
+Quando aparecer a tela **Gestão da loja**, você pode acessar **Produtos**, **Clientes** e **Vendas**.
+
+## 13. Abra a configuração de banho se instalou uma base vazia
+
+![Menu Produtos com o botão Atualizar valor do banho](docs/manual/13-atualizar-banho.jpg)
+
+Se você importou `instalacao.sql`, os valores dos banhos começam em zero. No menu **Gestão da loja**, clique em **Produtos** e depois em **Atualizar valor do banho**.
+
+## 14. Informe o valor por grama
+
+![Formulário com o código do banho, o valor por grama e o botão Atualizar](docs/manual/14-formulario-banho.jpg)
+
+Digite um dos códigos (`P5`, `O3` ou `O7`) e informe o valor por grama em reais. Clique em **Atualizar** e repita para os outros códigos que você usa antes de cadastrar os produtos.
+
+## Se algo não funcionar
+
+- **O phpMyAdmin não abre.** Veja se o Apache está rodando no XAMPP e tente abrir o endereço de novo.
+- **O programa não conecta ao banco.** Confira se o MySQL está em execução e se a base `mlunardi_joias` tem as tabelas do passo 7. O pacote usa `localhost:3306` com `root` e senha vazia. Se sua instalação usa outra porta ou credenciais, ajuste a configuração em [ConexaoBanco.java](src/mlunardi/ConexaoBanco.java) e gere o pacote novamente.
+- **O executável dá erro ao abrir.** Extraia o ZIP por completo e rode o arquivo na pasta extraída, junto de `app` e `runtime`.
