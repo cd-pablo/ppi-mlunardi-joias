@@ -65,10 +65,6 @@ class TelaProdutos {
         TextField campoCodigo = campo("Código");
         TextField campoPeso = campo("Peso (g)");
         TextField campoQuantidade = campo("Quantidade");
-        TextField campoBruto = campo("Custo dos materiais por peça (R$)");
-        TextField campoGasolina = campo("Gasolina rateada por peça (R$)");
-        TextField campoEnergia = campo("Energia rateada por peça (R$)");
-        TextField campoOutrosCustos = campo("Outros custos de produção por peça (R$)");
         TextField campoLucro = campo("Porcentagem de lucro (%)");
         TextField campoBanho = campo("Banho (P5, O3 ou O7)");
         Button botaoCadastrar = new Button("Cadastrar");
@@ -79,11 +75,6 @@ class TelaProdutos {
                 String nome = campoNome.getText().trim();
                 double peso = numero(campoPeso);
                 int quantidade = Integer.parseInt(campoQuantidade.getText().trim());
-                double materiais = numero(campoBruto);
-                double custoGasolina = numeroOpcional(campoGasolina);
-                double custoEnergia = numeroOpcional(campoEnergia);
-                double outrosCustos = numeroOpcional(campoOutrosCustos);
-                double bruto = materiais + custoGasolina + custoEnergia + outrosCustos;
                 double lucro = numero(campoLucro);
 
                 if (nome.isEmpty()) {
@@ -91,14 +82,14 @@ class TelaProdutos {
                     return;
                 }
 
-                if (peso <= 0 || quantidade < 0 || materiais < 0 || custoGasolina < 0 || custoEnergia < 0 || outrosCustos < 0 || lucro < 0) {
-                    alerta(Alert.AlertType.WARNING, "Peso deve ser maior que zero e custos e lucro não podem ser negativos!");
+                if (peso <= 0 || quantidade < 0 || lucro < 0) {
+                    alerta(Alert.AlertType.WARNING, "Peso deve ser maior que zero. Quantidade e lucro não podem ser negativos!");
                     return;
                 }
 
                 Produto produto = new Produto(nome, campoFornecedor.getText().trim(),
                         Long.parseLong(campoCodigo.getText().trim()), campoBanho.getText().trim(),
-                        peso, quantidade, bruto, 0, 0, lucro);
+                        peso, quantidade, 0, 0, 0, lucro);
 
                 if (dao.cadastrar(produto)) {
                     alerta(Alert.AlertType.INFORMATION, "Produto cadastrado com sucesso!");
@@ -108,10 +99,6 @@ class TelaProdutos {
                     campoCodigo.clear();
                     campoPeso.clear();
                     campoQuantidade.clear();
-                    campoBruto.clear();
-                    campoGasolina.clear();
-                    campoEnergia.clear();
-                    campoOutrosCustos.clear();
                     campoLucro.clear();
                     campoBanho.clear();
                 } else {
@@ -119,7 +106,7 @@ class TelaProdutos {
                 }
 
             } catch (NumberFormatException e) {
-                alerta(Alert.AlertType.ERROR, "Código, peso, quantidade, valor bruto e lucro devem ser números!");
+                alerta(Alert.AlertType.ERROR, "Código, peso, quantidade e lucro devem ser números!");
             }
         });
 
@@ -127,15 +114,13 @@ class TelaProdutos {
 
         HBox botoes = new HBox(10, botaoCadastrar, botaoVoltar);
         botoes.setAlignment(Pos.CENTER);
-        Label dicaCustos = new Label("Informe gasolina, energia e demais despesas rateadas para uma peça. Esses valores entram no custo salvo do produto.");
-        dicaCustos.setWrapText(true);
         VBox layout = new VBox(10, titulo, campoNome, campoFornecedor, campoCodigo, campoPeso,
-                campoQuantidade, campoBruto, campoGasolina, campoEnergia, campoOutrosCustos, campoLucro, campoBanho, dicaCustos, botoes);
+                campoQuantidade, campoLucro, campoBanho, botoes);
         layout.setStyle(estiloTela());
         ScrollPane rolagem = new ScrollPane(layout);
         rolagem.setFitToWidth(true);
         rolagem.setFitToHeight(true);
-        palco.setScene(new Scene(rolagem, 440, 650, javafx.scene.paint.Color.web("#eaf4ff")));
+        palco.setScene(new Scene(rolagem, 440, 430, javafx.scene.paint.Color.web("#eaf4ff")));
     }
 
     private void mostrarRemover(Stage palco, Scene cenaVoltar) {
