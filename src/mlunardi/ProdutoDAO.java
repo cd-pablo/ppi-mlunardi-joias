@@ -118,7 +118,7 @@ class ProdutoDAO {
         }
 
         String sql = "UPDATE produto SET fornecedor = ?, nome = ?, peso = ?, quantidade = ?, "
-                + "valor_bruto = ?, porcentagem_lucro = ?, id_banho = ? WHERE codigo = ?";
+                + "porcentagem_lucro = ?, id_banho = ? WHERE codigo = ?";
 
         try (Connection con = conexao.conectar()) {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -127,10 +127,9 @@ class ProdutoDAO {
             ps.setString(2, p.getNome());
             ps.setDouble(3, p.getPeso());
             ps.setInt(4, p.getQuantidade());
-            ps.setDouble(5, p.getValorBruto());
-            ps.setDouble(6, p.getPorcentagemLucro());
-            ps.setInt(7, idBanho);
-            ps.setLong(8, p.getCodigo());
+            ps.setDouble(5, p.getPorcentagemLucro());
+            ps.setInt(6, idBanho);
+            ps.setLong(7, p.getCodigo());
             int linhasAfetadas = ps.executeUpdate();
 
             return linhasAfetadas > 0;

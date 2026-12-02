@@ -168,10 +168,6 @@ class TelaProdutos {
         TextField campoFornecedor = campo("Novo fornecedor");
         TextField campoPeso = campo("Novo peso (g)");
         TextField campoQuantidade = campo("Nova quantidade");
-        TextField campoBruto = campo("Custo dos materiais por peça (R$)");
-        TextField campoGasolina = campo("Gasolina rateada por peça (R$), se houver");
-        TextField campoEnergia = campo("Energia rateada por peça (R$), se houver");
-        TextField campoOutrosCustos = campo("Outros custos por peça (R$), se houver");
         TextField campoLucro = campo("Nova porcentagem de lucro (%)");
         TextField campoBanho = campo("Novo banho (P5, O3 ou O7)");
         Button botaoAlterar = new Button("Alterar");
@@ -184,7 +180,6 @@ class TelaProdutos {
             campoFornecedor.setText(produtoEscolhido.getNomeFornecedor());
             campoPeso.setText(String.valueOf(produtoEscolhido.getPeso()));
             campoQuantidade.setText(String.valueOf(produtoEscolhido.getQuantidade()));
-            campoBruto.setText(String.valueOf(produtoEscolhido.getValorBruto()));
             campoLucro.setText(String.valueOf(produtoEscolhido.getPorcentagemLucro()));
             campoBanho.setText(produtoEscolhido.getTipo());
         }
@@ -194,11 +189,6 @@ class TelaProdutos {
                 String nome = campoNome.getText().trim();
                 double peso = numero(campoPeso);
                 int quantidade = Integer.parseInt(campoQuantidade.getText().trim());
-                double materiais = numero(campoBruto);
-                double custoGasolina = numeroOpcional(campoGasolina);
-                double custoEnergia = numeroOpcional(campoEnergia);
-                double outrosCustos = numeroOpcional(campoOutrosCustos);
-                double bruto = materiais + custoGasolina + custoEnergia + outrosCustos;
                 double lucro = numero(campoLucro);
 
                 if (nome.isEmpty()) {
@@ -206,14 +196,14 @@ class TelaProdutos {
                     return;
                 }
 
-                if (peso <= 0 || quantidade < 0 || materiais < 0 || custoGasolina < 0 || custoEnergia < 0 || outrosCustos < 0 || lucro < 0) {
-                    alerta(Alert.AlertType.WARNING, "Peso deve ser maior que zero e os outros valores não podem ser negativos!");
+                if (peso <= 0 || quantidade < 0 || lucro < 0) {
+                    alerta(Alert.AlertType.WARNING, "Peso deve ser maior que zero. Quantidade e lucro não podem ser negativos!");
                     return;
                 }
 
                 Produto produto = new Produto(nome, campoFornecedor.getText().trim(),
                         Long.parseLong(campoCodigo.getText().trim()), campoBanho.getText().trim(),
-                        peso, quantidade, bruto, 0, 0, lucro);
+                        peso, quantidade, 0, 0, 0, lucro);
 
                 if (dao.editar(produto)) {
                     alerta(Alert.AlertType.INFORMATION, "Produto alterado com sucesso!");
@@ -222,7 +212,7 @@ class TelaProdutos {
                 }
 
             } catch (NumberFormatException e) {
-                alerta(Alert.AlertType.ERROR, "Código, peso, quantidade, valor bruto e lucro devem ser números!");
+                alerta(Alert.AlertType.ERROR, "Código, peso, quantidade e lucro devem ser números!");
             }
         });
 
@@ -230,15 +220,13 @@ class TelaProdutos {
 
         HBox botoes = new HBox(10, botaoAlterar, botaoVoltar);
         botoes.setAlignment(Pos.CENTER);
-        Label dicaCustos = new Label("O valor bruto informado deve ser o custo dos materiais; despesas adicionais são rateadas por peça.");
-        dicaCustos.setWrapText(true);
         VBox layout = new VBox(10, titulo, campoCodigo, campoNome, campoFornecedor, campoPeso,
-                campoQuantidade, campoBruto, campoGasolina, campoEnergia, campoOutrosCustos, campoLucro, campoBanho, dicaCustos, botoes);
+                campoQuantidade, campoLucro, campoBanho, botoes);
         layout.setStyle(estiloTela());
         ScrollPane rolagem = new ScrollPane(layout);
         rolagem.setFitToWidth(true);
         rolagem.setFitToHeight(true);
-        palco.setScene(new Scene(rolagem, 440, 650, javafx.scene.paint.Color.web("#eaf4ff")));
+        palco.setScene(new Scene(rolagem, 440, 430, javafx.scene.paint.Color.web("#eaf4ff")));
     }
 
     private void mostrarBuscar(Stage palco, Scene cenaVoltar) {
